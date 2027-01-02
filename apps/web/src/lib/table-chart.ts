@@ -1,8 +1,6 @@
 import {
   isCalendarDate,
   isChartGroupFieldType,
-  isTableTimestamp,
-  localCalendarDate,
   resolveTableSelectOptionColor,
   resolveTableSelectOptionColors,
   type TableChartDateGranularity,
@@ -152,8 +150,7 @@ function parseCalendarDatePrefix(value: unknown): string | null {
   if (trimmed.length > 10 && (trimmed[10] === "T" || trimmed[10] === " ")) {
     const prefix = trimmed.slice(0, 10);
     if (isCalendarDate(prefix) && Number.isFinite(Date.parse(trimmed))) {
-      // The table shows a timestamp in local time, so count it on that day too.
-      return isTableTimestamp(trimmed) ? localCalendarDate(new Date(trimmed)) : prefix;
+      return prefix;
     }
   }
   return null;
